@@ -1,0 +1,13 @@
+com\ecommerce\dileepsmart\models\enums\CategoryTest.class
+com\ecommerce\dileepsmart\models\BaseEntityTest$TestEntity.class
+com\ecommerce\dileepsmart\models\enums\OrderStatusTest.class
+com\ecommerce\dileepsmart\models\OrderTest.class
+com\ecommerce\dileepsmart\models\enums\RoleTest.class
+com\ecommerce\dileepsmart\models\UserTest.class
+com\ecommerce\dileepsmart\models\BaseEntityTest$1.class
+com\ecommerce\dileepsmart\models\ProductTest.class
+com\ecommerce\dileepsmart\models\BaseEntityTest.class
+com\ecommerce\dileepsmart\models\BaseEntityTest$OtherEntity.class
+com\ecommerce\dileepsmart\AppTest.class
+com\ecommerce\dileepsmart\models\CartItemTest.class
+com\ecommerce\dileepsmart\util\IdGeneratorTest.class
