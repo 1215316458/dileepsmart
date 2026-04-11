@@ -2,8 +2,9 @@ package com.ecommerce.dileepsmart.models;
 
 import java.math.BigDecimal;
 import java.util.Arrays;
-import com.ecommerce.dileepsmart.models.enums.Category;
-import com.ecommerce.dileepsmart.models.enums.OrderStatus;
+import com.ecommerce.dileepsmart.enums.Category;
+import com.ecommerce.dileepsmart.enums.OrderStatus;
+import com.ecommerce.dileepsmart.exceptions.InvalidOrderStateException;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -67,7 +68,7 @@ public class OrderTest {
         assertEquals(OrderStatus.DELIVERED, order.getStatus());
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test(expected = InvalidOrderStateException.class)
     public void testInvalidTransitionThrowsException() {
         Product p = createProduct("Item", "50");
         Order order = new Order.Builder(1L)
@@ -88,7 +89,7 @@ public class OrderTest {
         assertEquals(OrderStatus.CANCELLED, order.getStatus());
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test(expected = InvalidOrderStateException.class)
     public void testCannotTransitionFromDelivered() {
         Product p = createProduct("Item", "50");
         Order order = new Order.Builder(1L)

@@ -3,7 +3,8 @@ package com.ecommerce.dileepsmart.models;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import com.ecommerce.dileepsmart.models.enums.OrderStatus;
+import com.ecommerce.dileepsmart.enums.OrderStatus;
+import com.ecommerce.dileepsmart.exceptions.InvalidOrderStateException;
 import com.ecommerce.dileepsmart.util.IdGenerator;
 
 public class Order extends BaseEntity<Long> {
@@ -33,7 +34,7 @@ public class Order extends BaseEntity<Long> {
 
     public void transitionTo(OrderStatus next) {
         if (!this.status.canTransitionTo(next)) {
-            throw new IllegalStateException(
+            throw new InvalidOrderStateException(
                 "Cannot transition from " + this.status + " to " + next
             );
         }

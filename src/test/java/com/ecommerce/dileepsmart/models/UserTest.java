@@ -1,6 +1,6 @@
 package com.ecommerce.dileepsmart.models;
 
-import com.ecommerce.dileepsmart.models.enums.Role;
+import com.ecommerce.dileepsmart.enums.Role;
 import org.junit.Test;
 import static org.junit.Assert.*;
 

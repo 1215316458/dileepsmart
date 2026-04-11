@@ -1,7 +1,7 @@
 package com.ecommerce.dileepsmart.models;
 
 import java.math.BigDecimal;
-import com.ecommerce.dileepsmart.models.enums.Category;
+import com.ecommerce.dileepsmart.enums.Category;
 import com.ecommerce.dileepsmart.util.IdGenerator;
 
 public class Product extends BaseEntity<Long> {

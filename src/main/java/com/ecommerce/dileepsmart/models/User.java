@@ -1,6 +1,6 @@
 package com.ecommerce.dileepsmart.models;
 
-import com.ecommerce.dileepsmart.models.enums.Role;
+import com.ecommerce.dileepsmart.enums.Role;
 import com.ecommerce.dileepsmart.util.IdGenerator;
 
 public class User extends BaseEntity<Long> {
