@@ -1,9 +1,11 @@
 package com.ecommerce.dileepsmart.models;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-public abstract class BaseEntity<ID> {
+public abstract class BaseEntity<ID> implements Serializable {
+    private static final long serialVersionUID = 1L;
     protected ID id;
     protected LocalDateTime createdAt;
     protected LocalDateTime updatedAt;

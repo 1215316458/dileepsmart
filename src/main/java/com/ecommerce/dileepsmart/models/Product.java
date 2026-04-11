@@ -1,15 +1,21 @@
 package com.ecommerce.dileepsmart.models;
 
 import java.math.BigDecimal;
+import java.util.Comparator;
 import com.ecommerce.dileepsmart.enums.Category;
 import com.ecommerce.dileepsmart.util.IdGenerator;
 
-public class Product extends BaseEntity<Long> {
+public class Product extends BaseEntity<Long> implements Comparable<Product> {
     private String name;
     private String description;
     private BigDecimal price;
     private int stock;
     private Category category;
+
+    // Static Comparators — external orderings for different sort needs
+    public static final Comparator<Product> BY_PRICE = Comparator.comparing(Product::getPrice);
+    public static final Comparator<Product> BY_STOCK = Comparator.comparingInt(Product::getStock);
+    public static final Comparator<Product> BY_CREATED_DATE = Comparator.comparing(Product::getCreatedAt);
 
     public Product(String name, String description, BigDecimal price, int stock, Category category) {
         this.setId(IdGenerator.getInstance().nextId());
@@ -18,6 +24,12 @@ public class Product extends BaseEntity<Long> {
         this.price = price;
         this.stock = stock;
         this.category = category;
+    }
+
+    // Natural ordering — by name alphabetically
+    @Override
+    public int compareTo(Product other) {
+        return this.name.compareTo(other.name);
     }
 
     public String getName() {

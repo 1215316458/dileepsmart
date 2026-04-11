@@ -6,7 +6,7 @@ import com.ecommerce.dileepsmart.util.IdGenerator;
 public class User extends BaseEntity<Long> {
     private String username;
     private String email;
-    private String password;
+    private transient String password; // transient — excluded from serialization
     private Role role;
 
     public User(String username, String email, String password, Role role) {

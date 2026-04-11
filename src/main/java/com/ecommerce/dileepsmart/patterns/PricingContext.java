@@ -1,7 +1,9 @@
 package com.ecommerce.dileepsmart.patterns;
+
 import com.ecommerce.dileepsmart.models.Product;
 
 import java.math.BigDecimal;
+
 public class PricingContext {
     private PricingStrategy pricingStrategy;
 
