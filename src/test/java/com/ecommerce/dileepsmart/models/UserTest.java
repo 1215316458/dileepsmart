@@ -25,7 +25,6 @@ public class UserTest {
     @Test
     public void testSetterUpdatesUpdatedAt() {
         User user = new User("seller", "seller@example.com", "sell123", Role.SELLER);
-        java.time.LocalDateTime before = user.getUpdatedAt();
         user.setEmail("new@example.com");
         assertNotNull(user.getUpdatedAt());
         assertEquals("new@example.com", user.getEmail());

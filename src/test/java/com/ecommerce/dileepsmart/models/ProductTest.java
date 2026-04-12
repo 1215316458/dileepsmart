@@ -27,7 +27,6 @@ public class ProductTest {
     @Test
     public void testSetterUpdatesUpdatedAt() {
         Product product = new Product("Shirt", "Cotton shirt", new BigDecimal("19.99"), 100, Category.CLOTHING);
-        java.time.LocalDateTime before = product.getUpdatedAt();
         product.setName("Updated Shirt");
         assertNotNull(product.getUpdatedAt());
         assertEquals("Updated Shirt", product.getName());
