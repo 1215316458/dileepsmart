@@ -3,7 +3,6 @@ package com.ecommerce.dileepsmart.analytics;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.List;
 
 import com.ecommerce.dileepsmart.enums.Category;
 import com.ecommerce.dileepsmart.enums.Role;

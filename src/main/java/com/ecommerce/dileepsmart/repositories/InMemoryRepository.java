@@ -1,15 +1,15 @@
 package com.ecommerce.dileepsmart.repositories;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.ecommerce.dileepsmart.models.BaseEntity;
 
 public abstract class InMemoryRepository<T extends BaseEntity<ID>, ID> implements Repository<T, ID>{
-    protected Map<ID, T> store = new HashMap<>();
+    protected Map<ID, T> store = new ConcurrentHashMap<>();
     
     @Override
     public T save(T entity) {

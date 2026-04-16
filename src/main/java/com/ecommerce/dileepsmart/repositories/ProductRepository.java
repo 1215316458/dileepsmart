@@ -7,12 +7,17 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 public class ProductRepository extends InMemoryRepository<Product, Long> {
 
     // TreeMap keeps prices sorted — enables efficient range queries via subMap()
     private final TreeMap<BigDecimal, List<Product>> priceIndex = new TreeMap<>();
+
+    public ProductRepository() {
+        this.store = new ConcurrentHashMap<>();
+    }
 
     @Override
     public Product save(Product entity) {
