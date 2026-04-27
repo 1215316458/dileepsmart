@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: product-service
+  profiles:
+    active: dev
+
+server:
+  port: 8081
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,caches,inventory
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Product Service
+    version: 1.0.0
+    description: E-Commerce Product Microservice
